@@ -1,0 +1,107 @@
+﻿@model MVCApplication.Models.LoginViewModel
+
+@{
+	ViewData["Title"] = "Přihlášení";
+}
+
+<style>
+	/* .login, .form, atd všechno jsou to třídy */
+	.login-container {
+		max-width: 400px;
+		margin: 50px auto;
+		padding: 2em;
+		background: #f9f9f9;
+		border-radius: 10px;
+		box-shadow: 0 0 10px rgba(0,0,0,0.1);
+		font-family: Arial, sans-serif;
+	}
+
+	.form-container h2 {
+		text-align: center;
+		margin-bottom: 20px;
+		font-size: 22px;
+	}
+
+	.form-container {
+		width: 320px;
+		margin: 50px auto;
+		padding: 2em;
+		background: #f9f9f9;
+		border-radius: 10px;
+		box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+		font-family: Arial, sans-serif;
+	}
+
+	.form-group label {
+		display: block;
+		font-weight: bold;
+		margin-bottom: 0.4em;
+	}
+
+	.form-group input {
+		height: 280px;
+		height: 30px;
+		font-size: 14px;
+		padding: 4px 8px;
+		display: block;
+		border: 1px solid #ccc;
+		margin: 0 auto
+	}
+
+	.btn-login {
+		width: 100%;
+		padding: 0.5em;
+		background-color: #007bff;
+		color: white;
+		border: none;
+		border-radius: 5px;
+		font-weight: bold;
+		cursor: pointer;
+		font-size: 14px;
+		transition: background-color 0.3s ease;
+	}
+
+	.btn-register {
+		display: block;
+		text-align: center;
+		margin-top: 15px;
+		color: #007bff;
+		text-decoration: none;
+		font-size: 0.95em;
+	}
+
+	.text-danger {
+		color: red;
+		font-size: 0.9em
+	}
+
+	.btn-login:hover {
+		background-color: #28a745;
+	}
+</style>
+
+<div class="form-container">
+	<h2>Přihlášení</h2>
+	<form asp-action="Login" method="post">
+		<div class="form-group">
+			<label asp-for="Email"></label>
+			<input asp-for="Email" />
+			<span asp-validation-for="Email" class="text-danger"></span>
+		</div>
+		<div class="form-group">
+			<label asp-for="Heslo"></label>
+			<input asp-for="Heslo" type="password" />
+			<span asp-validation-for="Heslo" class="text-danger"></span>
+		</div>
+		<button type="submit" class="btn-login">Přihlásit se</button>
+	</form>
+	<a asp-controller="Auth" asp-action="Register" class="btn-register">
+		Nemáš účet? Registrovat se zde.
+	</a>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

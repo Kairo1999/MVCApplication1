@@ -1,0 +1,30 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Vítej";
+    string email = User.Identity.Name ?? "Uživatel";
+    string username = email.Split('@')[0];
+    string pozdrav = DateTime.Now.Hour < 12 ? "Dobré ráno" :
+                     DateTime.Now.Hour < 18 ? "Dobrý den" :
+                     "Dobrý večer";
+}
+
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card text-center shadow p-4" style="max-width: 400px; width: 100%;">
+        <img src="https://ui-avatars.com/api/?name=@username&background=0D8ABC&color=fff"
+             class="rounded-circle mb-3" width="100" alt="Profilovka" />
+
+        <h2 class="mb-1">@pozdrav, @email!</h2>
+        <h1>@ViewBag.SessionUser</h1>
+        <p class="text-muted">Jsi úspěšně přihlášen</p>
+
+        <hr />
+
+        <div class="d-grid gap-2">
+            <a href="/Uzivatele/Edit/1" class="btn btn-outline-secondary">Upravit profil</a>
+            <a href="/Zpravy" class="btn btn-outline-primary">Moje zprávy</a>
+            <a href="/Account/Logout" class="btn btn-primary">Odhlásit se</a>
+        </div>
+    </div>
+</div>

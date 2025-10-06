@@ -1,0 +1,41 @@
+﻿@model MVCApplication.Models.RegisterViewModel
+
+@{
+	ViewData["Title"] = "Register";
+}
+
+<div class="form-container">
+	<h2>Registrace</h2>
+
+    <form asp-action="Register" method="post">
+        <div class="form-group">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Heslo"></label>
+            <input asp-for="Heslo" type="password" />
+            <span asp-validation-for="Heslo" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PotvrzeniHesla"></label>
+            <input asp-for="PotvrzeniHesla" type="password" />
+            <span asp-validation-for="PotvrzeniHesla" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn-login">Registrovat</button>
+    </form>
+
+	<a asp-action="Auth" asp-controller="Login" class="btn-register">
+		Máte již účet? Přihlaste se
+	</a>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}
